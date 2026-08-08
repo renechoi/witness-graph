@@ -38,8 +38,8 @@ verdict has to cite assets in it.
 
 ## What the agent does
 
-Eleven nodes. Four of them are not agents, and that is the point: the checks that
-keep an investigation honest are code, not prompting.
+Eleven nodes. Only five of them are agents. The other six are code, and that is the
+point: the checks that keep an investigation honest are not prompting.
 
 | Node | Kind | What it does |
 |---|---|---|
@@ -47,17 +47,17 @@ keep an investigation honest are code, not prompting.
 | `map_terrain` | agent | Walk DataHub lineage around the metric before hypothesising. |
 | `hypothesize` | agent | Form competing explanations, each with what would refute it. |
 | `gather_witnesses` | agent | Collect evidence per hypothesis, in parallel. |
-| `witness_gate` | **gate** | Fail the run if any hypothesis was never argued against. |
+| `witness_gate` | **gate** | Fail the run unless every hypothesis has a witness, every source resolves, at least one hypothesis is refuted, and no claim is unsourced. |
 | `adjudicate` | agent | Commit to one verdict. |
-| `citation_gate` | **gate** | Fail the run if a cited asset is absent from the evidence ledger. |
+| `citation_gate` | **gate** | Fail the run if a cited witness is absent from the ledger, or if a rejected alternative has no refuting witness. |
 | `propose_remediation` | agent | Say what to fix. |
 | `human_approval` | **human** | Nothing outside the run changes without a person saying yes. |
-| `write_back` | tool | Apply the approved tag or owner in DataHub. |
+| `write_back` | tool | Draft the write-back and stop. Write tools are deliberately unconnected in this release, so an approved run records what it would have written. |
 | `report` | transform | Render the run from the ledger alone. |
 
 The two gates are the reason this is a graph rather than a prompt. An
 investigation that anchored on its first plausible story fails `witness_gate`
-mechanically. An investigation that invented a table name fails `citation_gate`.
+mechanically. An investigation that cited a witness it never gathered fails `citation_gate`.
 Neither check asks the model what it did.
 
 ---
@@ -75,11 +75,11 @@ construction rather than by our opinion.
 | `customer_behavior` | MTI-008, MTI-010, MTI-011 |
 | `definition_change` | MTI-009 |
 
-**Four cases are controls where nothing is broken and customers really did
-change.** They are there because a benchmark made only of broken pipelines
-measures bias rather than judgement: an agent that always answers "instrument
-failure" would score 6 out of 11 here, and would have scored 100 percent on an
-earlier draft of this set. Every case also carries distractors, plus
+**Three cases are controls where nothing is broken and customers really did
+change**, and a fourth records a definition change rather than a defect. They are
+there because a benchmark made only of broken pipelines measures bias rather than
+judgement: an agent that always answers "instrument failure" scores 6 out of 11
+here, which is why the controls exist. Every case also carries distractors, plus
 `must_cite` assets and `must_not_conclude` verdicts.
 
 Difficulty spans easy to hard. The hard ones are the ones that look like the
