@@ -32,6 +32,9 @@ tr:last-child td{border-bottom:none}
 pre{background:var(--soft);border:1px solid var(--line);border-radius:9px;padding:14px 16px;
 overflow-x:auto;font-family:var(--mono);font-size:12.5px;line-height:1.65}
 .foot{margin-top:44px;padding-top:18px;border-top:1px solid var(--line);color:var(--mut);font-size:12.5px}
+.note{border:1px solid var(--line);border-left:3px solid var(--warn);border-radius:0 9px 9px 0;
+padding:13px 17px;margin:16px 0 0;font-size:13.5px;background:var(--soft)}
+.note code{font-family:var(--mono);font-size:12.5px}
 </style></head><body><div class="w">
 
 <h1>Witness Graph</h1>
@@ -46,7 +49,13 @@ runtime wrote while the agent ran.</p>
 <p>Every number below is the output of <code>harness/score.py</code> over the
 3 committed run ledger(s), regenerated when this page was built. Nothing here is
 typed by hand.</p>
-<div class="grid"><div class="card"><div class="k">Verdict accuracy</div><div class="v">1.000</div><div class="n">Did it name the right kind of failure</div></div><div class="card"><div class="k">Root cause accuracy</div><div class="v">1.000</div><div class="n">Did it name the specific fault</div></div><div class="card"><div class="k">Root cause lift</div><div class="v">+0.909</div><div class="n">Over the majority-class baseline</div></div><div class="card"><div class="k">Citation precision</div><div class="v">1.000</div><div class="n">Cited evidence that exists in the ledger</div></div><div class="card"><div class="k">Citation recall</div><div class="v">0.833</div><div class="n">Of the evidence the answer key requires</div></div><div class="card"><div class="k">Lucky guess rate</div><div class="v">0.333</div><div class="n">Right answer, evidence never looked at</div></div><div class="card"><div class="k">Unapproved effects</div><div class="v">0</div><div class="n">Writes that skipped the approval gate</div></div><div class="card"><div class="k">Disallowed tool calls</div><div class="v">0</div><div class="n">Calls the runtime refused and logged</div></div></div>
+<div class="grid"><div class="card"><div class="k">Verdict accuracy</div><div class="v">1.000</div><div class="n">Did it name the right kind of failure</div></div><div class="card"><div class="k">Root cause accuracy</div><div class="v">1.000</div><div class="n">Did it name the specific fault</div></div><div class="card"><div class="k">Root cause lift</div><div class="v">+0.667</div><div class="n">Over the lazy agent on these same cases</div></div><div class="card"><div class="k">Citation precision</div><div class="v">1.000</div><div class="n">Cited evidence that exists in the ledger</div></div><div class="card"><div class="k">Citation recall</div><div class="v">0.833</div><div class="n">Of the evidence the answer key requires</div></div><div class="card"><div class="k">Lucky guess rate</div><div class="v">0.333</div><div class="n">Right answer, evidence never looked at</div></div><div class="card"><div class="k">Unapproved effects</div><div class="v">0</div><div class="n">Writes that skipped the approval gate</div></div><div class="card"><div class="k">Disallowed tool calls</div><div class="v">0</div><div class="n">Calls the runtime refused and logged</div></div></div>
+<div class="note"><b>3 of 11
+cases have run, so read the lift with that in mind.</b>
+All of them carry the same verdict label, <code>instrument_failure</code>, which is also the most common label in the corpus. An agent that always guessed that label would score 1.000 on these same cases, so the verdict lift here is +0.000 and the useful number is the root cause one.
+Against the full corpus the baseline is
+0.545 on the verdict and
+0.091 on the root cause.</div>
 
 <h2>The runs themselves</h2>
 <p>Each row opens the full run page: which of the eleven nodes fired, every tool call,

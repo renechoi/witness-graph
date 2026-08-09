@@ -38,7 +38,14 @@
     },
     "distinct_root_causes": 11,
     "lift_over_baseline": 0.455,
-    "root_cause_lift_over_baseline": 0.909
+    "root_cause_lift_over_baseline": 0.909,
+    "baseline_accuracy_scored": 1.0,
+    "baseline_root_cause_accuracy_scored": 0.333,
+    "lift_scored": 0.0,
+    "root_cause_lift_scored": 0.667,
+    "scored_verdict_labels": [
+      "instrument_failure"
+    ]
   },
   "per_case": [
     {
