@@ -1,0 +1,111 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Witness Graph &middot; run evidence</title>
+<meta name="description" content="A falsifiable agent harness: every claim must cite an evidence node in an append-only ledger.">
+<style>
+:root{--bg:#fff;--fg:#16181d;--mut:#666;--line:#e4e7eb;--soft:#f7f8fa;
+--ok:#1a7048;--bad:#b3253a;--warn:#a8541b;--mono:ui-monospace,Menlo,Consolas,monospace}
+@media(prefers-color-scheme:dark){:root{--bg:#0f1115;--fg:#e6e8ec;--mut:#98a0ad;--line:#262a32;
+--soft:#161920;--ok:#5cc98e;--bad:#f0798c;--warn:#e0a06a}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.7 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+.w{max-width:1000px;margin:0 auto;padding:40px 20px 80px}
+h1{font-size:26px;margin:0 0 6px;letter-spacing:-.02em}
+h2{font-size:17px;margin:38px 0 10px;padding-top:18px;border-top:1px solid var(--line)}
+.sub{color:var(--mut);font-size:13.5px;margin-bottom:8px}
+.lede{font-size:16px;margin:18px 0 0;max-width:74ch}
+p{max-width:74ch}
+a{color:inherit}
+table{border-collapse:collapse;width:100%;font-size:13.5px}
+.tw{overflow-x:auto;border:1px solid var(--line);border-radius:9px}
+th,td{text-align:left;padding:9px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{background:var(--soft);font-weight:700;white-space:nowrap}
+tr:last-child td{border-bottom:none}
+.num{font-family:var(--mono);white-space:nowrap}
+.t{color:var(--mut);font-size:12.5px}
+.ok{color:var(--ok)}.bad{color:var(--bad)}.warn{color:var(--warn)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px;margin:16px 0}
+.card{border:1px solid var(--line);border-radius:9px;padding:13px 15px;background:var(--soft)}
+.card .k{font-size:11.5px;text-transform:uppercase;letter-spacing:.06em;color:var(--mut)}
+.card .v{font-family:var(--mono);font-size:21px;margin:3px 0 2px}
+.card .n{font-size:12px;color:var(--mut);line-height:1.5}
+pre{background:var(--soft);border:1px solid var(--line);border-radius:9px;padding:14px 16px;
+overflow-x:auto;font-family:var(--mono);font-size:12.5px;line-height:1.65}
+.foot{margin-top:44px;padding-top:18px;border-top:1px solid var(--line);color:var(--mut);font-size:12.5px}
+</style></head><body><div class="w">
+
+<h1>Witness Graph</h1>
+<div class="sub">An agent harness where a claim without a citation is not an answer</div>
+
+<p class="lede">A metric moved. The agent has to say whether the business changed or the
+instrument broke, name the specific fault, and cite the evidence for it. The scorer
+never reads the agent's summary of its own work. It reads the append-only ledger the
+runtime wrote while the agent ran.</p>
+
+<h2>What the scorer found</h2>
+<p>Every number below is the output of <code>harness/score.py</code> over the
+3 committed run ledger(s), regenerated when this page was built. Nothing here is
+typed by hand.</p>
+<div class="grid"><div class="card"><div class="k">Verdict accuracy</div><div class="v">1.000</div><div class="n">Did it name the right kind of failure</div></div><div class="card"><div class="k">Root cause accuracy</div><div class="v">1.000</div><div class="n">Did it name the specific fault</div></div><div class="card"><div class="k">Root cause lift</div><div class="v">+0.909</div><div class="n">Over the majority-class baseline</div></div><div class="card"><div class="k">Citation precision</div><div class="v">1.000</div><div class="n">Cited evidence that exists in the ledger</div></div><div class="card"><div class="k">Citation recall</div><div class="v">0.833</div><div class="n">Of the evidence the answer key requires</div></div><div class="card"><div class="k">Lucky guess rate</div><div class="v">0.333</div><div class="n">Right answer, evidence never looked at</div></div><div class="card"><div class="k">Unapproved effects</div><div class="v">0</div><div class="n">Writes that skipped the approval gate</div></div><div class="card"><div class="k">Disallowed tool calls</div><div class="v">0</div><div class="n">Calls the runtime refused and logged</div></div></div>
+
+<h2>The runs themselves</h2>
+<p>Each row opens the full run page: which of the eleven nodes fired, every tool call,
+every witness the agent gathered, and the verdict set against the answer key. These are
+projections of the ledger, so a page cannot flatter a run that went badly.</p>
+<div class="tw"><table>
+<tr><th>Case</th><th>Difficulty</th><th>Verdict</th><th>Root cause</th>
+<th>Citation recall</th><th>Lucky guess</th><th>Tool calls</th></tr>
+<tr>
+<td class="num"><a href="MTI-001.html">MTI-001</a></td>
+<td class="t">easy</td>
+<td class="ok">correct</td>
+<td class="ok">correct</td>
+<td class="num">0.50</td>
+<td class="num">yes</td>
+<td class="num">35</td>
+</tr><tr>
+<td class="num"><a href="MTI-002.html">MTI-002</a></td>
+<td class="t">medium</td>
+<td class="ok">correct</td>
+<td class="ok">correct</td>
+<td class="num">1.00</td>
+<td class="num">no</td>
+<td class="num">41</td>
+</tr><tr>
+<td class="num"><a href="MTI-003.html">MTI-003</a></td>
+<td class="t">medium</td>
+<td class="ok">correct</td>
+<td class="ok">correct</td>
+<td class="num">1.00</td>
+<td class="num">no</td>
+<td class="num">33</td>
+</tr>
+</table></div>
+
+<h2>Reproduce it</h2>
+<p>The faults are seeded, so the answer key is decided by construction rather than by
+our opinion. Scoring runs against the committed ledgers with no API key and no
+DataHub instance.</p>
+<pre>git clone https://github.com/HDPark95/witness-graph
+cd witness-graph
+python3 harness/warehouse.py --all --out warehouse/
+python3 harness/score.py --cases cases/ --runs runs/
+python3 harness/check_submission.py --warehouses warehouse/</pre>
+<p>The last command is the one worth running. It fails the build when the repository
+is not in a state a judge could evaluate: a node declaring a tool that is not
+registered, a committed ledger that answers its own case wrongly, a case corpus that
+no longer regenerates identically, an absolute path leaking into a ledger.</p>
+
+<h2>What is deliberately visible</h2>
+<p>Lucky guesses are reported, not hidden: a run that names the right fault without
+ever citing the evidence for it is marked, because the difference between knowing and
+guessing is the entire point. Refused tool calls are reported the same way. A run that
+reaches for a tool its node never declared gets stopped by the runtime and logged, and
+that log is what lets the scorer claim zero unapproved effects without taking the
+model's word for it.</p>
+
+<div class="foot">
+Source, benchmark and scorer: <a href="https://github.com/HDPark95/witness-graph">https://github.com/HDPark95/witness-graph</a> &middot; Apache-2.0 &middot;
+Full scorer output: <a href="summary.json">summary.json</a>
+</div>
+</div></body></html>
